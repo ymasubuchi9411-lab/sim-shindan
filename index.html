@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スマホ料金・格安SIM乗り換え診断｜30秒で年間節約額をシミュレーション</title>
-<meta name="description" content="現在のスマホ代とデータ使用量を選ぶだけ！4つの質問であなたにぴったりの格安SIMプランと年間節約額を自動診断します。">
+<meta name="description" content="現在のスマホ代とデータ使用量を選ぶだけ！4つの質問であなたにぴったりの格安SIM・料金プランと年間節約額の目安を自動診断します。">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,12 @@
 </head>
 <body>
 <div class="max-w-md mx-auto min-h-screen flex flex-col" style="padding-top:env(safe-area-inset-top,0px)">
-  <header class="px-5 pt-5 pb-3">
+  <header class="px-5 pt-4 pb-3">
+    <div class="flex items-center justify-between text-[11px] mb-2 pb-2 border-b" style="color:var(--sub);border-color:var(--line)">
+      <span class="px-2 py-0.5 rounded font-bold" style="background:var(--line);color:var(--ink)">PR・広告</span>
+      <span>※本サイトはアフィリエイト広告を含みます</span>
+    </div>
+
     <div class="flex items-center justify-between mb-3">
       <button id="backBtn" class="back text-sm font-bold flex items-center gap-1 invisible" style="color:var(--sub);min-height:32px" aria-label="前の質問に戻る">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>戻る
@@ -42,61 +47,94 @@
 
   <section class="px-5 py-6 mt-4 border-t" style="border-color:var(--line)">
     <div class="bg-white rounded-2xl p-5" style="border:1px solid var(--line)">
-      <h2 class="text-base font-black mb-3">失敗しない格安SIM選びの3つのポイント</h2>
+      <h2 class="text-base font-black mb-3">失敗しない格安SIM・料金プラン選びの3つのポイント</h2>
       <div class="space-y-3 text-xs leading-relaxed" style="color:var(--sub)">
         <div>
           <p class="font-bold text-sm mb-1" style="color:var(--ink)">1. 毎月のデータ使用量を把握する</p>
-          <p>自宅や職場のWi-Fiを使う時間が長い場合、月3GB〜20GBのプランを選ぶだけで大手キャリアより毎月3,000円〜5,000円ほど固定費を削減できます。</p>
+          <p>自宅や職場のWi-Fiを使う時間が長い場合、月3GB〜30GB程度のプランを選ぶことで、毎月の通信固定費を大きく見直せるケースがあります。</p>
         </div>
         <div>
           <p class="font-bold text-sm mb-1" style="color:var(--ink)">2. 通話スタイルに合わせる</p>
-          <p>LINE通話が中心なら通話オプションは不要です。お店の予約や仕事で短い電話が多い場合は「5分かけ放題」、長電話が多い場合は専用アプリで通話料が無料になるプランが向いています。</p>
+          <p>LINEなどのアプリ通話が中心なら通話オプションは不要です。お店の予約や仕事で5分以内の短い発信が多い場合は「5分かけ放題付きプラン」、長電話が多い場合は専用アプリで国内通話が無料になるプランが向いています。</p>
         </div>
         <div>
-          <p class="font-bold text-sm mb-1" style="color:var(--ink)">3. オンライン手続きか店舗サポートか</p>
-          <p>Web申込み限定のプランは月額料金が最安水準に設定されています。初期設定やデータ移行に不安がある場合は、全国に店舗があるサブブランドを選ぶと安心です。</p>
+          <p class="font-bold text-sm mb-1" style="color:var(--ink)">3. オンライン手続きか相談サポートか</p>
+          <p>Web申込み中心のプランは月額料金が抑えられています。初期設定や乗り換え手続きに不安がある場合は、電話や店舗で相談しながら申し込めるサービスを選ぶと安心です。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="px-5 py-6 text-xs leading-relaxed" style="color:var(--sub);padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))">
-    ※本診断は公開されている標準料金をもとにした概算シミュレーションです。実際の請求額はオプションや割引条件により異なります。当サイトはアフィリエイトプログラムによる広告（PR）を含みます。
+  <footer class="px-5 py-6 text-xs leading-relaxed space-y-2" style="color:var(--sub);padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))">
+    <p>【情報更新日】この情報は2026年12月8日時点の情報です。※最新の料金・キャンペーン・適用条件については必ず公式サイトをご確認ください。</p>
+    <p>※本診断は公開されている標準料金をもとにした概算シミュレーションです。実際の請求額はオプション・各種割引の適用条件・事務手数料等により異なります。当サイトはアフィリエイトプログラムによる広告（PR）を含みます。</p>
   </footer>
 </div>
 
 <script>
 /* =====================================================
-   ★ ASP提携後に url をアフィリエイトリンクへ差し替え ★
+   ★ 提携承認後のA8.net広告URLもここで差し替え可能です ★
    ===================================================== */
 const PLANS_DATA = [
   {
-    id: "A", emoji: "🚀", name: "楽天モバイル（Rakuten最強プラン）",
-    target: "無制限・通話重視向け",
-    priceMin: 1078, priceMax: 3278,
-    features: ["データ容量が無制限で月額3,278円", "Rakuten Link利用で国内通話が無料", "動画視聴やテザリングが多い人向け"],
+    id: "RAKUTEN", emoji: "🚀", name: "楽天モバイル（Rakuten最強プラン）",
+    target: "データ無制限・長電話が多い方向け",
+    priceLow: 1078, priceMid: 2178, priceHigh: 3278,
+    features: [
+      "データ利用量に応じた段階制（無制限時は月額3,278円）",
+      "Rakuten Linkアプリ利用で国内通話が無料（※一部対象外番号あり）",
+      "動画視聴やテザリングを容量を気にせず使いたい方向け"
+    ],
+    note: "※新規・他社からの乗り換え（MNP）Web申込み対象",
     url: "https://network.mobile.rakuten.co.jp/"
   },
   {
-    id: "B", emoji: "⚡", name: "LINEMO（ラインモ）",
-    target: "3GB〜20GB・通信速度重視向け",
-    priceMin: 990, priceMax: 2970,
-    features: ["3GB 990円〜から無駄なく選べる", "ソフトバンク回線で昼や夕方も快適", "LINEのトーク・通話がギガ消費ゼロ"],
-    url: "https://www.linemo.jp/"
+    id: "AHAMO", emoji: "⚡", name: "ahamo（アハモ）",
+    target: "30GB・5分通話無料・通信品質重視向け",
+    priceLow: 2970, priceMid: 2970, priceHigh: 2970,
+    features: [
+      "月30GBのデータ容量＋1回5分以内の国内通話無料が標準セット",
+      "ドコモのネットワークを利用した安定した通信環境",
+      "オンラインで24時間いつでもシンプルに手続き可能"
+    ],
+    note: "※新規・他社からの乗り換え（MNP）Web申込み対象（毎週火曜22:00〜水曜8:30は定期メンテナンス）",
+    url: "https://afad-ac.xlisting.jp/clea6dbafa36d44c/cl/?bId=0f6447db&param2=s00000027893001"
   },
   {
-    id: "C", emoji: "🪙", name: "IIJmio（アイアイジェイミオ）",
-    target: "低容量・コスパ重視向け",
-    priceMin: 850, priceMax: 2000,
-    features: ["月額850円〜から維持できる圧倒的安さ", "余ったデータ容量の翌月繰り越しに対応", "Wi-Fi中心・固定費を極限まで下げたい人向け"],
-    url: "https://www.iijmio.jp/"
+    id: "LIBMO", emoji: "🪙", name: "LIBMO（リブモ）",
+    target: "小容量〜大容量まで無駄なく選びたい方向け",
+    priceLow: 980, priceMid: 1991, priceHigh: 2728,
+    features: [
+      "3GB（980円）・20GB（1,991円）・30GB（2,728円）と段階が豊富",
+      "生活スタイルの変化に合わせてプラン変更が可能",
+      "Web申込みだけでなく無料電話窓口でのサポートにも対応"
+    ],
+    note: "※なっとくプラン（音声通話機能付きSIM）標準料金目安",
+    url: "https://tr.adplushome.com/ad/p/r?_site=429&_article=311&_link=1482&_image=1560"
   },
   {
-    id: "D", emoji: "🛟", name: "UQモバイル",
+    id: "UQ", emoji: "🛟", name: "UQ mobile（UQモバイル）",
     target: "店舗サポート・安心感重視向け",
-    priceMin: 2365, priceMax: 4015,
-    features: ["全国のショップで対面サポートが受けられる", "初期設定や乗り換え手続きも相談しやすい", "はじめての格安SIMで不安な人向け"],
-    url: "https://www.uqwimax.jp/mobile/"
+    priceLow: 2948, priceMid: 3828, priceHigh: 3828,
+    features: [
+      "全国の取扱店舗で対面サポートが受けられる安心感",
+      "データ容量や通話スタイルに合わせて現行プランから選択可能",
+      "はじめての乗り換えで対面相談を希望する方向け"
+    ],
+    note: "※トクトクプラン2 / コミコミプランバリュー標準料金目安（オンラインショップ経由）",
+    url: "https://crrc.impact-ad.jp/link.php?i=phvq58cisb7k&m=mh4lcg5py3fb"
+  },
+  {
+    id: "YMOBILE", emoji: "📞", name: "Y!mobile正規取扱店（Yステーション）",
+    target: "専属スタッフと相談しながらオンライン契約したい方向け",
+    priceLow: 2365, priceMid: 3278, priceHigh: 4015,
+    features: [
+      "オンライン申込みでも専属スタッフにメール・電話で相談可能",
+      "自宅にいながら手続き・受け取りまで完結",
+      "店舗へ行く時間がない方やネット契約が不安な方向け"
+    ],
+    note: "※シンプル3（S/M/L）標準料金目安・新規および他社からの乗り換え対象",
+    url: "https://y-station.net/app/lp/?acode=AIrPYnAHO8"
   }
 ];
 
@@ -110,22 +148,22 @@ const QUESTIONS = [
     ] },
   { key: "data", title: "毎月のデータ使用量は？", hint: "いちばん近いものを選んでください",
     options: [
-      { emoji: "📶", label: "3GB以下", sub: "メール・LINE・地図が中心", tier: 0, score: { A: -1, B: 1, C: 3, D: 1 } },
-      { emoji: "📱", label: "20GB以下", sub: "SNS・動画をほどよく", tier: 1, score: { A: 0, B: 3, C: -1, D: 2 } },
-      { emoji: "🎬", label: "30GB以下", sub: "動画やテザリングも使う", tier: 2, score: { A: 3, B: -5, C: -5, D: -1 } },
-      { emoji: "♾️", label: "無制限", sub: "容量を気にせず使いたい", tier: 3, score: { A: 4, B: -5, C: -5, D: -2 } }
+      { emoji: "📶", label: "3GB以下", sub: "メール・LINE・地図が中心", tier: 0, score: { RAKUTEN: 1, AHAMO: -1, LIBMO: 3, UQ: 1, YMOBILE: 1 } },
+      { emoji: "📱", label: "20GB以下", sub: "SNS・動画をほどよく", tier: 1, score: { RAKUTEN: 1, AHAMO: 2, LIBMO: 3, UQ: 2, YMOBILE: 2 } },
+      { emoji: "🎬", label: "30GB以下", sub: "動画やテザリングも使う", tier: 2, score: { RAKUTEN: 2, AHAMO: 4, LIBMO: 2, UQ: 1, YMOBILE: 1 } },
+      { emoji: "♾️", label: "無制限", sub: "容量を気にせず使いたい", tier: 3, score: { RAKUTEN: 5, AHAMO: -2, LIBMO: -3, UQ: -3, YMOBILE: -3 } }
     ] },
   { key: "call", title: "通話はどのくらいしますか？", hint: "LINEなどのアプリ通話は除きます",
     options: [
-      { emoji: "💬", label: "ほぼしない", score: { A: 0, B: 0, C: 1, D: 0 } },
-      { emoji: "📞", label: "5分以内の通話が多い", score: { A: 0, B: 1, C: 1, D: 0 } },
-      { emoji: "☎️", label: "長電話が多い", score: { A: 2, B: 0, C: -1, D: 1 } }
+      { emoji: "💬", label: "ほぼしない", score: { RAKUTEN: 0, AHAMO: 0, LIBMO: 1, UQ: 0, YMOBILE: 0 } },
+      { emoji: "📞", label: "5分以内の通話が多い", score: { RAKUTEN: 1, AHAMO: 3, LIBMO: 0, UQ: 1, YMOBILE: 1 } },
+      { emoji: "☎️", label: "長電話が多い", score: { RAKUTEN: 3, AHAMO: 1, LIBMO: -1, UQ: 1, YMOBILE: 1 } }
     ] },
   { key: "focus", title: "いちばん重視するポイントは？", hint: "迷ったら“これだけは譲れない”もの",
     options: [
-      { emoji: "🪙", label: "月額の安さ", score: { A: 0, B: 1, C: 3, D: -1 } },
-      { emoji: "⚡", label: "通信速度の安定", score: { A: 2, B: 3, C: -1, D: 0 } },
-      { emoji: "🛟", label: "サポートの安心感", score: { A: 0, B: 0, C: -1, D: 3 } }
+      { emoji: "🪙", label: "月額料金の安さ", score: { RAKUTEN: 1, AHAMO: 1, LIBMO: 3, UQ: -1, YMOBILE: 0 } },
+      { emoji: "⚡", label: "通信品質・シンプルさ", score: { RAKUTEN: 1, AHAMO: 3, LIBMO: 1, UQ: 1, YMOBILE: 1 } },
+      { emoji: "🛟", label: "サポートの安心感", score: { RAKUTEN: -1, AHAMO: -1, LIBMO: 1, UQ: 3, YMOBILE: 3 } }
     ] }
 ];
 
@@ -134,7 +172,9 @@ const $app = document.getElementById("app");
 const yen = n => Math.round(n).toLocaleString("ja-JP");
 
 function estimatePrice(plan, tier) {
-  return tier === 0 ? plan.priceMin : plan.priceMax;
+  if (tier === 0) return plan.priceLow;
+  if (tier === 1) return plan.priceMid;
+  return plan.priceHigh;
 }
 
 function diagnose() {
@@ -187,31 +227,32 @@ function savingBlock(r, big) {
     return `<div class="rounded-2xl text-center ${big ? "py-6 px-4" : "py-4 px-3"}" style="background:var(--soft)">
       <div class="font-bold ${big ? "text-base" : "text-sm"}" style="color:var(--main)">年間</div>
       <div class="font-black leading-none my-1" style="color:var(--main);font-size:${big ? 46 : 32}px">約${yen(rounded)}円</div>
-      <div class="font-black ${big ? "text-xl" : "text-base"}" style="color:var(--main)">の節約！</div>
+      <div class="font-black ${big ? "text-xl" : "text-base"}" style="color:var(--main)">の節約目安！</div>
       <div class="text-xs mt-2" style="color:var(--sub)">月額 約${yen(r.price)}円 で計算（現在より月 約${yen(r.yearly / 12)}円お得）</div>
     </div>`;
   }
   return `<div class="rounded-2xl text-center py-4 px-3" style="background:#F4F1F1">
     <div class="font-bold text-sm" style="color:var(--sub)">現在より年間 約${yen(rounded)}円 高くなる目安</div>
-    <div class="text-xs mt-1" style="color:var(--sub)">月額 約${yen(r.price)}円。料金より使い方との相性を優先した提案です</div>
+    <div class="text-xs mt-1" style="color:var(--sub)">月額 約${yen(r.price)}円。料金より使い方やサポートとの相性を優先した提案です</div>
   </div>`;
 }
 
-function planCard(r, rank) {
-  const p = r.plan, first = rank === 1;
+function planCard(r, isPrimary) {
+  const p = r.plan;
   return `
-  <article class="bg-white rounded-3xl p-5 mb-5 fade" style="border:2px solid ${first ? "var(--main)" : "var(--line)"}">
+  <article class="bg-white rounded-3xl p-5 mb-5 fade" style="border:2px solid ${isPrimary ? "var(--main)" : "var(--line)"}">
     <div class="flex items-center gap-3 mb-4">
-      <span class="text-xs font-black px-3 py-1 rounded-full" style="background:${first ? "var(--main)" : "var(--line)"};color:${first ? "#fff" : "var(--ink)"}">おすすめ${rank}位</span>
+      <span class="text-xs font-black px-3 py-1 rounded-full" style="background:${isPrimary ? "var(--main)" : "var(--line)"};color:${isPrimary ? "#fff" : "var(--ink)"}">${isPrimary ? "最も相性が良いプラン" : "次におすすめのプラン"}</span>
       <span class="text-xs" style="color:var(--sub)">${p.target}</span>
     </div>
     <h2 class="text-xl font-black mb-1"><span aria-hidden="true">${p.emoji}</span> ${p.name}</h2>
-    <p class="text-sm mb-4" style="color:var(--sub)">月額 ${p.priceMin === p.priceMax ? yen(p.priceMin) : yen(p.priceMin) + "〜" + yen(p.priceMax)}円</p>
-    ${savingBlock(r, first)}
+    <p class="text-sm mb-4" style="color:var(--sub)">月額 ${p.priceLow === p.priceHigh ? yen(p.priceLow) : yen(p.priceLow) + "〜" + yen(p.priceHigh)}円（税込）</p>
+    ${savingBlock(r, isPrimary)}
     <ul class="my-4 space-y-2">
       ${p.features.map(f => `<li class="flex gap-2 text-sm">
         <svg class="flex-none mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>${f}</li>`).join("")}
     </ul>
+    <p class="text-[11px] mb-3" style="color:var(--sub)">${p.note}</p>
     <a class="btn" href="${p.url}" target="_blank" rel="sponsored noopener noreferrer">公式サイトで詳細を見る（PR）
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   </article>`;
@@ -224,7 +265,8 @@ function renderResult() {
     <section>
       <h1 class="text-2xl font-black mt-4 mb-1">あなたに合うのは<br>${first.plan.name}です</h1>
       <p class="text-sm mb-5" style="color:var(--sub)">回答をもとに相性の高い2プランを選びました</p>
-      ${planCard(first, 1)}${planCard(second, 2)}
+      ${planCard(first, true)}${planCard(second, false)}
+      <p class="text-xs mb-4 leading-relaxed" style="color:var(--sub)">※SNSやアプリ内のブラウザで開いている場合、お申し込み手続きが正常に完了しないことがあります。SafariやChromeなどの標準ブラウザで開いてご利用ください。</p>
       <button class="btn ghost" id="retry">もう一度診断する</button>
     </section>`;
   document.getElementById("retry").addEventListener("click", () => {
