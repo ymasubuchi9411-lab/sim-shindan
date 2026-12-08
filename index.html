@@ -73,7 +73,7 @@
 
 <script>
 /* =====================================================
-   ★ 提携承認後のA8.net広告URLもここで差し替え可能です ★
+   ★ 提携承認後のA8.net広告URL・計測タグ管理エリア ★
    ===================================================== */
 const PLANS_DATA = [
   {
@@ -86,7 +86,8 @@ const PLANS_DATA = [
       "動画視聴やテザリングを容量を気にせず使いたい方向け"
     ],
     note: "※新規・他社からの乗り換え（MNP）Web申込み対象",
-    url: "https://network.mobile.rakuten.co.jp/"
+    url: "https://network.mobile.rakuten.co.jp/",
+    imp: ""
   },
   {
     id: "AHAMO", emoji: "⚡", name: "ahamo（アハモ）",
@@ -98,7 +99,8 @@ const PLANS_DATA = [
       "オンラインで24時間いつでもシンプルに手続き可能"
     ],
     note: "※新規・他社からの乗り換え（MNP）Web申込み対象（毎週火曜22:00〜水曜8:30は定期メンテナンス）",
-    url: "https://afad-ac.xlisting.jp/clea6dbafa36d44c/cl/?bId=0f6447db&param2=s00000027893001"
+    url: "https://afad-ac.xlisting.jp/clea6dbafa36d44c/cl/?bId=0f6447db&param2=s00000027893001",
+    imp: ""
   },
   {
     id: "LIBMO", emoji: "🪙", name: "LIBMO（リブモ）",
@@ -110,7 +112,8 @@ const PLANS_DATA = [
       "Web申込みだけでなく無料電話窓口でのサポートにも対応"
     ],
     note: "※なっとくプラン（音声通話機能付きSIM）標準料金目安",
-    url: "https://tr.adplushome.com/ad/p/r?_site=429&_article=311&_link=1482&_image=1560"
+    url: "https://px.a8.net/svt/ejp?a8mat=4BILSQ+CS83EA+3UM0+5YJRM",
+    imp: "https://www16.a8.net/0.gif?a8mat=4BILSQ+CS83EA+3UM0+5YJRM"
   },
   {
     id: "UQ", emoji: "🛟", name: "UQ mobile（UQモバイル）",
@@ -122,7 +125,8 @@ const PLANS_DATA = [
       "はじめての乗り換えで対面相談を希望する方向け"
     ],
     note: "※トクトクプラン2 / コミコミプランバリュー標準料金目安（オンラインショップ経由）",
-    url: "https://crrc.impact-ad.jp/link.php?i=phvq58cisb7k&m=mh4lcg5py3fb"
+    url: "https://crrc.impact-ad.jp/link.php?i=phvq58cisb7k&m=mh4lcg5py3fb",
+    imp: ""
   },
   {
     id: "YMOBILE", emoji: "📞", name: "Y!mobile正規取扱店（Yステーション）",
@@ -134,7 +138,8 @@ const PLANS_DATA = [
       "店舗へ行く時間がない方やネット契約が不安な方向け"
     ],
     note: "※シンプル3（S/M/L）標準料金目安・新規および他社からの乗り換え対象",
-    url: "https://y-station.net/app/lp/?acode=AIrPYnAHO8"
+    url: "https://y-station.net/app/lp/?acode=AIrPYnAHO8",
+    imp: ""
   }
 ];
 
@@ -253,8 +258,9 @@ function planCard(r, isPrimary) {
         <svg class="flex-none mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>${f}</li>`).join("")}
     </ul>
     <p class="text-[11px] mb-3" style="color:var(--sub)">${p.note}</p>
-    <a class="btn" href="${p.url}" target="_blank" rel="sponsored noopener noreferrer">公式サイトで詳細を見る（PR）
+    <a class="btn" href="${p.url}" target="_blank" rel="sponsored nofollow noopener noreferrer">公式サイトで詳細を見る（PR）
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    ${p.imp ? `<img border="0" width="1" height="1" src="${p.imp}" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">` : ""}
   </article>`;
 }
 
