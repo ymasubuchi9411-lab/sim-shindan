@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>スマホ料金・格安SIM乗り換え診断｜30秒で年間節約額をシミュレーション</title>
+<meta name="description" content="現在のスマホ代とデータ使用量を選ぶだけ！4つの質問であなたにぴったりの格安SIMプランと年間節約額を自動診断します。">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0F2A2E;--sub:#5B6F73;--line:#DCE6E7;--bg:#F2F6F6;--main:#0F766E;--soft:#E3F3F0;}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 16px;min-height:72px;font-size:17px;font-weight:700;transition:border-color .15s,background .15s,transform .1s;}
+  .opt:active{transform:scale(.98);border-color:var(--main);background:var(--soft);}
+  .opt:focus-visible,.btn:focus-visible,.back:focus-visible{outline:3px solid var(--main);outline-offset:2px;}
+  .opt .emo{font-size:28px;line-height:1;flex:none;}
+  .opt small{display:block;font-size:12px;font-weight:400;color:var(--sub);margin-top:2px;}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:14px;font-weight:700;font-size:16px;background:var(--main);color:#fff;text-decoration:none;}
+  .btn.ghost{background:#fff;color:var(--main);border:2px solid var(--main);}
+  .fade{animation:fade .25s ease-out;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none}.opt{transition:none}}
+</style>
+</head>
+<body>
+<div class="max-w-md mx-auto min-h-screen flex flex-col" style="padding-top:env(safe-area-inset-top,0px)">
+  <header class="px-5 pt-5 pb-3">
+    <div class="flex items-center justify-between mb-3">
+      <button id="backBtn" class="back text-sm font-bold flex items-center gap-1 invisible" style="color:var(--sub);min-height:32px" aria-label="前の質問に戻る">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>戻る
+      </button>
+      <span id="stepLabel" class="text-sm font-bold" style="color:var(--sub)"></span>
+    </div>
+    <div class="h-2 rounded-full overflow-hidden" style="background:var(--line)" role="progressbar" aria-valuemin="0" aria-valuemax="4" id="bar">
+      <div id="barFill" class="h-full rounded-full" style="background:var(--main);width:0;transition:width .3s ease"></div>
+    </div>
+  </header>
+
+  <main id="app" class="flex-1 px-5 pb-6" aria-live="polite"></main>
+
+  <section class="px-5 py-6 mt-4 border-t" style="border-color:var(--line)">
+    <div class="bg-white rounded-2xl p-5" style="border:1px solid var(--line)">
+      <h2 class="text-base font-black mb-3">失敗しない格安SIM選びの3つのポイント</h2>
+      <div class="space-y-3 text-xs leading-relaxed" style="color:var(--sub)">
+        <div>
+          <p class="font-bold text-sm mb-1" style="color:var(--ink)">1. 毎月のデータ使用量を把握する</p>
+          <p>自宅や職場のWi-Fiを使う時間が長い場合、月3GB〜20GBのプランを選ぶだけで大手キャリアより毎月3,000円〜5,000円ほど固定費を削減できます。</p>
+        </div>
+        <div>
+          <p class="font-bold text-sm mb-1" style="color:var(--ink)">2. 通話スタイルに合わせる</p>
+          <p>LINE通話が中心なら通話オプションは不要です。お店の予約や仕事で短い電話が多い場合は「5分かけ放題」、長電話が多い場合は専用アプリで通話料が無料になるプランが向いています。</p>
+        </div>
+        <div>
+          <p class="font-bold text-sm mb-1" style="color:var(--ink)">3. オンライン手続きか店舗サポートか</p>
+          <p>Web申込み限定のプランは月額料金が最安水準に設定されています。初期設定やデータ移行に不安がある場合は、全国に店舗があるサブブランドを選ぶと安心です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="px-5 py-6 text-xs leading-relaxed" style="color:var(--sub);padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))">
+    ※本診断は公開されている標準料金をもとにした概算シミュレーションです。実際の請求額はオプションや割引条件により異なります。当サイトはアフィリエイトプログラムによる広告（PR）を含みます。
+  </footer>
+</div>
+
+<script>
+/* =====================================================
+   ★ ASP提携後に url をアフィリエイトリンクへ差し替え ★
+   ===================================================== */
+const PLANS_DATA = [
+  {
+    id: "A", emoji: "🚀", name: "楽天モバイル（Rakuten最強プラン）",
+    target: "無制限・通話重視向け",
+    priceMin: 1078, priceMax: 3278,
+    features: ["データ容量が無制限で月額3,278円", "Rakuten Link利用で国内通話が無料", "動画視聴やテザリングが多い人向け"],
+    url: "https://network.mobile.rakuten.co.jp/"
+  },
+  {
+    id: "B", emoji: "⚡", name: "LINEMO（ラインモ）",
+    target: "3GB〜20GB・通信速度重視向け",
+    priceMin: 990, priceMax: 2970,
+    features: ["3GB 990円〜から無駄なく選べる", "ソフトバンク回線で昼や夕方も快適", "LINEのトーク・通話がギガ消費ゼロ"],
+    url: "https://www.linemo.jp/"
+  },
+  {
+    id: "C", emoji: "🪙", name: "IIJmio（アイアイジェイミオ）",
+    target: "低容量・コスパ重視向け",
+    priceMin: 850, priceMax: 2000,
+    features: ["月額850円〜から維持できる圧倒的安さ", "余ったデータ容量の翌月繰り越しに対応", "Wi-Fi中心・固定費を極限まで下げたい人向け"],
+    url: "https://www.iijmio.jp/"
+  },
+  {
+    id: "D", emoji: "🛟", name: "UQモバイル",
+    target: "店舗サポート・安心感重視向け",
+    priceMin: 2365, priceMax: 4015,
+    features: ["全国のショップで対面サポートが受けられる", "初期設定や乗り換え手続きも相談しやすい", "はじめての格安SIMで不安な人向け"],
+    url: "https://www.uqwimax.jp/mobile/"
+  }
+];
+
+const QUESTIONS = [
+  { key: "bill", title: "いまの月額スマホ代は？", hint: "端末代を除いた毎月の通信料金を選んでください",
+    options: [
+      { emoji: "💴", label: "2,500円くらい", value: 2500 },
+      { emoji: "💴", label: "4,500円くらい", value: 4500 },
+      { emoji: "💰", label: "7,000円くらい", value: 7000 },
+      { emoji: "💎", label: "9,500円くらい", value: 9500 }
+    ] },
+  { key: "data", title: "毎月のデータ使用量は？", hint: "いちばん近いものを選んでください",
+    options: [
+      { emoji: "📶", label: "3GB以下", sub: "メール・LINE・地図が中心", tier: 0, score: { A: -1, B: 1, C: 3, D: 1 } },
+      { emoji: "📱", label: "20GB以下", sub: "SNS・動画をほどよく", tier: 1, score: { A: 0, B: 3, C: -1, D: 2 } },
+      { emoji: "🎬", label: "30GB以下", sub: "動画やテザリングも使う", tier: 2, score: { A: 3, B: -5, C: -5, D: -1 } },
+      { emoji: "♾️", label: "無制限", sub: "容量を気にせず使いたい", tier: 3, score: { A: 4, B: -5, C: -5, D: -2 } }
+    ] },
+  { key: "call", title: "通話はどのくらいしますか？", hint: "LINEなどのアプリ通話は除きます",
+    options: [
+      { emoji: "💬", label: "ほぼしない", score: { A: 0, B: 0, C: 1, D: 0 } },
+      { emoji: "📞", label: "5分以内の通話が多い", score: { A: 0, B: 1, C: 1, D: 0 } },
+      { emoji: "☎️", label: "長電話が多い", score: { A: 2, B: 0, C: -1, D: 1 } }
+    ] },
+  { key: "focus", title: "いちばん重視するポイントは？", hint: "迷ったら“これだけは譲れない”もの",
+    options: [
+      { emoji: "🪙", label: "月額の安さ", score: { A: 0, B: 1, C: 3, D: -1 } },
+      { emoji: "⚡", label: "通信速度の安定", score: { A: 2, B: 3, C: -1, D: 0 } },
+      { emoji: "🛟", label: "サポートの安心感", score: { A: 0, B: 0, C: -1, D: 3 } }
+    ] }
+];
+
+const state = { step: 0, answers: [] };
+const $app = document.getElementById("app");
+const yen = n => Math.round(n).toLocaleString("ja-JP");
+
+function estimatePrice(plan, tier) {
+  return tier === 0 ? plan.priceMin : plan.priceMax;
+}
+
+function diagnose() {
+  const tier = state.answers[1].tier;
+  const bill = state.answers[0].value;
+  const ranked = PLANS_DATA.map((plan, i) => {
+    let score = -i * 0.01;
+    state.answers.forEach(a => { if (a.score) score += a.score[plan.id] || 0; });
+    const price = estimatePrice(plan, tier);
+    const yearly = (bill - price) * 12;
+    return { plan, score, price, yearly };
+  }).sort((a, b) => b.score - a.score);
+  return ranked.slice(0, 2);
+}
+
+function updateHeader() {
+  const done = Math.min(state.step, 4);
+  document.getElementById("barFill").style.width = (done / 4 * 100) + "%";
+  document.getElementById("bar").setAttribute("aria-valuenow", done);
+  document.getElementById("stepLabel").textContent = state.step < 4 ? `質問 ${state.step + 1} / 4` : "診断結果";
+  document.getElementById("backBtn").classList.toggle("invisible", state.step === 0 || state.step >= 4);
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[state.step];
+  updateHeader();
+  $app.innerHTML = `
+    <section class="fade">
+      <h1 class="text-2xl font-black leading-snug mt-4">${q.title}</h1>
+      <p class="text-sm mt-1 mb-5" style="color:var(--sub)">${q.hint}</p>
+      <div class="flex flex-col gap-3">
+        ${q.options.map((o, i) => `
+          <button class="opt" data-i="${i}">
+            <span class="emo" aria-hidden="true">${o.emoji}</span>
+            <span>${o.label}${o.sub ? `<small>${o.sub}</small>` : ""}</span>
+          </button>`).join("")}
+      </div>
+    </section>`;
+  $app.querySelectorAll(".opt").forEach(btn => btn.addEventListener("click", () => {
+    state.answers[state.step] = QUESTIONS[state.step].options[+btn.dataset.i];
+    state.step++;
+    state.step < 4 ? renderQuestion() : renderResult();
+    window.scrollTo({ top: 0 });
+  }));
+}
+
+function savingBlock(r, big) {
+  const rounded = Math.round(Math.abs(r.yearly) / 100) * 100;
+  if (r.yearly > 0) {
+    return `<div class="rounded-2xl text-center ${big ? "py-6 px-4" : "py-4 px-3"}" style="background:var(--soft)">
+      <div class="font-bold ${big ? "text-base" : "text-sm"}" style="color:var(--main)">年間</div>
+      <div class="font-black leading-none my-1" style="color:var(--main);font-size:${big ? 46 : 32}px">約${yen(rounded)}円</div>
+      <div class="font-black ${big ? "text-xl" : "text-base"}" style="color:var(--main)">の節約！</div>
+      <div class="text-xs mt-2" style="color:var(--sub)">月額 約${yen(r.price)}円 で計算（現在より月 約${yen(r.yearly / 12)}円お得）</div>
+    </div>`;
+  }
+  return `<div class="rounded-2xl text-center py-4 px-3" style="background:#F4F1F1">
+    <div class="font-bold text-sm" style="color:var(--sub)">現在より年間 約${yen(rounded)}円 高くなる目安</div>
+    <div class="text-xs mt-1" style="color:var(--sub)">月額 約${yen(r.price)}円。料金より使い方との相性を優先した提案です</div>
+  </div>`;
+}
+
+function planCard(r, rank) {
+  const p = r.plan, first = rank === 1;
+  return `
+  <article class="bg-white rounded-3xl p-5 mb-5 fade" style="border:2px solid ${first ? "var(--main)" : "var(--line)"}">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="text-xs font-black px-3 py-1 rounded-full" style="background:${first ? "var(--main)" : "var(--line)"};color:${first ? "#fff" : "var(--ink)"}">おすすめ${rank}位</span>
+      <span class="text-xs" style="color:var(--sub)">${p.target}</span>
+    </div>
+    <h2 class="text-xl font-black mb-1"><span aria-hidden="true">${p.emoji}</span> ${p.name}</h2>
+    <p class="text-sm mb-4" style="color:var(--sub)">月額 ${p.priceMin === p.priceMax ? yen(p.priceMin) : yen(p.priceMin) + "〜" + yen(p.priceMax)}円</p>
+    ${savingBlock(r, first)}
+    <ul class="my-4 space-y-2">
+      ${p.features.map(f => `<li class="flex gap-2 text-sm">
+        <svg class="flex-none mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>${f}</li>`).join("")}
+    </ul>
+    <a class="btn" href="${p.url}" target="_blank" rel="sponsored noopener noreferrer">公式サイトで詳細を見る（PR）
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </article>`;
+}
+
+function renderResult() {
+  updateHeader();
+  const [first, second] = diagnose();
+  $app.innerHTML = `
+    <section>
+      <h1 class="text-2xl font-black mt-4 mb-1">あなたに合うのは<br>${first.plan.name}です</h1>
+      <p class="text-sm mb-5" style="color:var(--sub)">回答をもとに相性の高い2プランを選びました</p>
+      ${planCard(first, 1)}${planCard(second, 2)}
+      <button class="btn ghost" id="retry">もう一度診断する</button>
+    </section>`;
+  document.getElementById("retry").addEventListener("click", () => {
+    state.step = 0; state.answers = []; renderQuestion(); window.scrollTo({ top: 0 });
+  });
+}
+
+document.getElementById("backBtn").addEventListener("click", () => {
+  if (state.step > 0) { state.step--; renderQuestion(); }
+});
+
+renderQuestion();
+</script>
+</body>
+</html>
