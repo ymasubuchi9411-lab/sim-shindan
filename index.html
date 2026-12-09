@@ -18,11 +18,14 @@
   .opt:focus-visible,.btn:focus-visible,.back:focus-visible{outline:3px solid var(--main);outline-offset:2px;}
   .opt .emo{font-size:28px;line-height:1;flex:none;}
   .opt small{display:block;font-size:12px;font-weight:400;color:var(--sub);margin-top:2px;}
-  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:14px;font-weight:700;font-size:16px;background:var(--main);color:#fff;text-decoration:none;}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:14px;font-weight:700;font-size:16px;background:var(--main);color:#fff;text-decoration:none;transition:opacity .15s;}
+  .btn:active{opacity:.9;}
   .btn.ghost{background:#fff;color:var(--main);border:2px solid var(--main);}
   .fade{animation:fade .25s ease-out;}
+  details summary::-webkit-details-marker{display:none;}
+  details[open] summary .chev{transform:rotate(180deg);}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){.fade{animation:none}.opt{transition:none}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none}.opt,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -46,7 +49,8 @@
 
   <main id="app" class="flex-1 px-5 pb-6" aria-live="polite"></main>
 
-  <section class="px-5 py-6 mt-4 border-t" style="border-color:var(--line)">
+  <!-- 選び方ガイド -->
+  <section class="px-5 py-6 mt-2 border-t" style="border-color:var(--line)">
     <div class="bg-white rounded-2xl p-5" style="border:1px solid var(--line)">
       <h2 class="text-base font-black mb-3">失敗しない格安SIM・料金プラン選びの3つのポイント</h2>
       <div class="space-y-3 text-xs leading-relaxed" style="color:var(--sub)">
@@ -66,7 +70,63 @@
     </div>
   </section>
 
-  <footer class="px-5 py-6 text-xs leading-relaxed space-y-2" style="color:var(--sub);padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))">
+  <!-- SEO強化：よくある質問（Q&A） -->
+  <section class="px-5 pb-6">
+    <div class="bg-white rounded-2xl p-5" style="border:1px solid var(--line)">
+      <h2 class="text-base font-black mb-3">スマホ乗り換え・料金見直しのよくある質問（Q&A）</h2>
+      <div class="divide-y" style="border-color:var(--line)">
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between font-bold text-sm cursor-pointer list-none" style="color:var(--ink)">
+            <span>Q. 今の電話番号はそのまま引き継げますか？</span>
+            <svg class="chev flex-none ml-2 transition-transform" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="text-xs leading-relaxed mt-2" style="color:var(--sub)">はい、MNP（携帯電話番号ポータビリティ）を利用することで、現在お使いの電話番号のまま他社へ乗り換えられます。最近はWeb上で手続きが完結する「MNPワンストップ」に対応している事業者も増えています。</p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between font-bold text-sm cursor-pointer list-none" style="color:var(--ink)">
+            <span>Q. 月々のスマホ代が7,000円以上だと年間いくら下がりますか？</span>
+            <svg class="chev flex-none ml-2 transition-transform" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="text-xs leading-relaxed mt-2" style="color:var(--sub)">毎月のデータ使用量が3GB〜30GB程度の方であれば、月額2,000円〜3,000円台のプランに見直すことで、月あたり4,000円前後、年間で約48,000円〜60,000円ほどの通信費削減につながるケースがあります。</p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between font-bold text-sm cursor-pointer list-none" style="color:var(--ink)">
+            <span>Q. 乗り換え手続き中にスマホが使えない時間はありますか？</span>
+            <svg class="chev flex-none ml-2 transition-transform" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="text-xs leading-relaxed mt-2" style="color:var(--sub)">オンライン申込みの場合、新しいSIMカード（またはeSIM）が手元に届いてから「回線切替手続き」を行うまでは、今お使いの回線がそのまま利用できます。切替手続き自体も数分〜30分程度で完了します。</p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between font-bold text-sm cursor-pointer list-none" style="color:var(--ink)">
+            <span>Q. 今使っているスマホ本体はそのまま使えますか？</span>
+            <svg class="chev flex-none ml-2 transition-transform" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="text-xs leading-relaxed mt-2" style="color:var(--sub)">SIMロックが解除されている端末（またはSIMフリー端末）であれば、そのまま利用できるケースが一般的です。お申し込み前に各社公式サイトの「動作確認済み端末一覧」で機種名をご確認いただくと安心です。</p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between font-bold text-sm cursor-pointer list-none" style="color:var(--ink)">
+            <span>Q. どのタイミングで乗り換えるのがおすすめですか？</span>
+            <svg class="chev flex-none ml-2 transition-transform" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="text-xs leading-relaxed mt-2" style="color:var(--sub)">現在契約中の携帯電話会社の多くは解約月の料金が日割りにならないため、月末の1週間〜10日ほど前（20日頃）までに申し込んでおくと、SIMカードの配送や開通手続きに余裕が持てて無駄が少なくなります。</p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between font-bold text-sm cursor-pointer list-none" style="color:var(--ink)">
+            <span>Q. オンラインでの手続きや初期設定が不安な場合は？</span>
+            <svg class="chev flex-none ml-2 transition-transform" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="text-xs leading-relaxed mt-2" style="color:var(--sub)">全国の店舗で対面サポートが受けられるサービスや、Web申込みでも電話・メールで専属スタッフに相談できる正規取扱窓口を選ぶと、初期設定や手続きの不安を解消しながら乗り換えられます。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="px-5 py-6 text-xs leading-relaxed space-y-2 border-t" style="color:var(--sub);border-color:var(--line);padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))">
     <p>【情報更新日】この情報は2026年12月9日時点の情報です。※最新の料金・キャンペーン・適用条件については必ず公式サイトをご確認ください。</p>
     <p>※本診断は公開されている標準料金をもとにした概算シミュレーションです。実際の請求額はオプション・各種割引の適用条件・事務手数料等により異なります。当サイトはアフィリエイトプログラムによる広告（PR）を含みます。</p>
   </footer>
@@ -207,9 +267,17 @@ function updateHeader() {
 function renderQuestion() {
   const q = QUESTIONS[state.step];
   updateHeader();
+  const introBanner = state.step === 0 ? `
+    <div class="mb-3">
+      <div class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full mb-2" style="background:var(--soft);color:var(--main)">
+        <span>無料・登録不要・30秒で完了</span>
+      </div>
+      <p class="text-xs font-bold" style="color:var(--sub)">スマホ料金・格安SIM乗り換え節約額診断</p>
+    </div>` : "";
   $app.innerHTML = `
     <section class="fade">
-      <h1 class="text-2xl font-black leading-snug mt-4">${q.title}</h1>
+      ${introBanner}
+      <h1 class="text-2xl font-black leading-snug ${state.step === 0 ? "" : "mt-4"}">${q.title}</h1>
       <p class="text-sm mt-1 mb-5" style="color:var(--sub)">${q.hint}</p>
       <div class="flex flex-col gap-3">
         ${q.options.map((o, i) => `
@@ -259,6 +327,7 @@ function planCard(r, isPrimary) {
         <svg class="flex-none mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>${f}</li>`).join("")}
     </ul>
     <p class="text-[11px] mb-3" style="color:var(--sub)">${p.note}</p>
+    <p class="text-[11px] font-bold text-center mb-1.5" style="color:var(--main)">今の電話番号そのまま・最短10分でWeb手続き完了</p>
     <a class="btn" href="${p.url}" target="_blank" rel="sponsored nofollow noopener noreferrer">公式サイトで詳細を見る（PR）
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     ${p.imp ? `<img border="0" width="1" height="1" src="${p.imp}" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">` : ""}
